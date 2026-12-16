@@ -122,6 +122,13 @@ header{background:radial-gradient(1200px 520px at 50% -10%,#35333a,transparent 7
 .quote blockquote{margin:0;font:400 clamp(24px,3vw,38px)/1.3 Fraunces,Georgia,serif;letter-spacing:-.015em;max-width:28ch;text-wrap:pretty}
 .quote figcaption{margin-top:22px;color:var(--mute)}
 .quote figcaption b{color:var(--ink)}
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,80px);align-items:center}
+.about figure{margin:0;border-radius:20px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/5;background:#111;max-width:440px}
+.about figure img{width:100%;height:100%;object-fit:cover;display:block}
+.about p.mute{margin-top:18px;font-size:17px;max-width:52ch}
+.about .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.about .tags span{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600}
+@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}.about figure{max-width:340px}}
 .cta{text-align:center;background:radial-gradient(800px 360px at 50% 100%,rgba(139,108,255,.22),transparent 70%),var(--bg2)}
 .cta h2{margin:0 auto;max-width:18ch}
 .cta p{margin:18px auto 0;max-width:48ch}
@@ -142,7 +149,7 @@ footer a:hover{text-decoration:underline}
 <nav aria-label="Main"><div class="wrap">
   <a class="logo" href="#top"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="5" width="16" height="16" rx="4" fill="#ff5a4e"/><rect x="9" y="1" width="16" height="16" rx="4" fill="#8b6cff" opacity=".9"/><path d="M15 6.5l5 2.5-5 2.5z" fill="#fff"/></svg>Abhinav</a>
   <div class="links">
-    <a class="t" href="#work">Work</a><a class="t" href="#results">Results</a><a class="t" href="#services">Services</a>
+    <a class="t" href="#work">Work</a><a class="t" href="#results">Results</a><a class="t" href="#about">About</a><a class="t" href="#services">Services</a>
     <a class="ig" href="https://www.instagram.com/fxbyabhinav/" target="_blank" rel="noopener" aria-label="Instagram @fxbyabhinav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>
     <a class="pill" data-gm href="#contact">Connect</a>
   </div>
@@ -214,7 +221,20 @@ footer a:hover{text-decoration:underline}
   </figure></div>
 </section>
 
-<section class="band dark" id="services">
+<section class="band dark" id="about">
+  <div class="wrap about">
+    <figure><img src="thumbs/me.jpg" alt="Abhinav smiling behind a Nikon camera by a lake" loading="lazy" width="800" height="1000"></figure>
+    <div>
+      <span class="eye">About me</span>
+      <h2>Hi, I'm Abhinav</h2>
+      <p class="mute">I'm a video editor based in India. I've cut every video on Habib Hues since its very first upload, from canoe expeditions and winter survival series to a homecoming trip to Bihar.</p>
+      <p class="mute">I care most about story: finding the moment that hooks a viewer, and keeping a long trip moving without losing what made it special. I'm also learning Houdini, so motion graphics and VFX are next.</p>
+      <div class="tags"><span>Premiere Pro</span><span>Photoshop</span><span>English and Hindi</span><span>Learning Houdini</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="services">
   <div class="wrap">
     <span class="eye">Services and starting prices</span>
     <h2>Pick one vlog or a whole month</h2>
