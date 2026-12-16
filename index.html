@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abhinav, vlog editor</title>
+<meta name="claude:search" content="A light, clean one-page portfolio for a freelance video editor of adventure, travel and diaspora vlogs. It shows an editing-timeline graphic with clips, captions and an audio waveform, channel growth figures, a views-per-upload chart, selected videos with thumbnail slots linking to YouTube, services with prices, and contact details. Also known as an editor portfolio or showreel page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE calm, light, professional; the work and numbers do the talking
+   IDEA an editing timeline in Premiere: title track, video clips, audio waveform and a playhead
+   PICTURE a full-width light timeline of real Habib Hues episodes; thumbnail slots for each video
+   COLOUR pastel bands: oat #f8f4ef, mint #e4f1ec, lavender #ece7f5, sky #e3edf6; pastel clips, teal #2a7466 waveform, one red #e8452c accent
+   TYPE Inter Tight 700 headings + Inter
+   LAYOUT title left with preview slot right, timeline full width under both; phone stacks title, preview, timeline, figures */
+:root{color-scheme:only light;--bg:#f8f4ef;--ink:#17202a;--mute:#5d6974;--line:#e6ddd3;--soft:#e4f1ec;--panel:#fdfaf6;--teal:#2a7466;--red:#e0664c;--card:#fffdfa;--ph:#efe6dc;--phl:#d9c9b9}
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:only light}
+html,body{background:#f8f4ef}
+#services{background:#ece7f5}
+#contact{background:#e3edf6}
+header{background:linear-gradient(#f8f4ef,#f6efe8)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;font-weight:700}
+h1{font-size:clamp(36px,4.6vw,54px);text-wrap:balance;max-width:15ch}
+h2{font-size:clamp(28px,3vw,38px);text-wrap:balance;max-width:22ch}
+h3{font-size:19px}
+p{margin:0}
+.band{padding-block:clamp(64px,9vw,128px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+nav{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;align-items:center;padding:18px max(5vw,16px);max-width:calc(1180px + 10vw);margin:0 auto}
+nav b{font:700 19px/1 "Inter Tight",sans-serif}
+nav div{display:flex;flex-wrap:wrap;gap:2px 22px}
+nav a{text-decoration:none;color:var(--mute);font-weight:500;padding:10px 0}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.lede{margin-top:22px;font-size:19px;color:var(--mute);max-width:38ch}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-bottom:clamp(56px,7vw,96px)}
+.figs strong{display:block;font:700 clamp(44px,6vw,72px)/1 "Inter Tight",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.figs span{display:block;margin-top:6px;font-size:14px;color:var(--mute)}
+.ph{position:relative;aspect-ratio:16/9;background:var(--ph);border:1px dashed var(--phl);border-radius:10px;display:grid;place-items:center;text-align:center;padding:16px;color:var(--mute);font-size:14px;overflow:hidden}
+.ph b{display:block;color:var(--ink);font-weight:600;font-size:15px;margin-bottom:2px}
+.ph .v{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.7);color:#fff;font-size:13px;font-weight:600;padding:2px 8px;border-radius:5px;white-space:nowrap}
+.tw{position:relative;display:block;border-radius:10px;overflow:hidden;aspect-ratio:16/9;background:var(--ph)}
+.tw img{width:100%;height:100%;object-fit:cover;display:block}
+.tw .v{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.72);color:#fff;font-size:13px;font-weight:600;padding:2px 8px;border-radius:5px;white-space:nowrap}
+.pbtn{position:absolute;inset:0;display:grid;place-items:center}
+.pbtn span{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.92);color:#17202a;font-weight:600;padding:10px 18px 10px 12px;border-radius:999px;box-shadow:0 10px 24px -12px rgba(0,0,0,.5);transition:transform .3s}
+.pbtn span::before{content:"";width:30px;height:30px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 30 30%27%3E%3Cpath d=%27M12 9l9 6-9 6z%27 fill=%27white%27/%3E%3C/svg%3E") center/100% no-repeat}
+.prev:hover .pbtn span{transform:scale(1.05)}
+.card.wide{grid-column:span 2}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quote{max-width:820px}
+.quote blockquote{margin:0;font:600 clamp(22px,2.6vw,30px)/1.35 "Inter Tight",sans-serif;letter-spacing:-.01em;text-wrap:pretty}
+.quote figcaption{margin-top:18px;color:var(--mute)}
+.quote figcaption b{color:var(--ink)}
+#voice{background:#fbeee8}
+.prev{border-radius:12px;border:1px solid var(--line);background:var(--card);padding:10px;text-decoration:none}
+.prev .ph{border-radius:8px}
+.tl{margin-top:clamp(56px,7vw,96px);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px 20px;position:relative;overflow:hidden}
+.tlhead{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute);margin-bottom:10px;flex-wrap:wrap}
+.ruler{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin:0 0 4px 44px;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line);padding-bottom:4px}
+.track{display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;align-items:center;margin-top:6px}
+.track>i{font-style:normal;font-size:13px;font-weight:600;color:var(--mute)}
+.lane{display:flex;gap:4px;height:60px}
+.clip{border-radius:6px;padding:7px 10px;font-size:13px;line-height:1.3;overflow:hidden;background:var(--c);color:#1b2530;border-top:3px solid var(--e);flex:var(--w) 1 0;text-decoration:none}
+.clip small{display:block;color:#44515c;font-size:13px;white-space:nowrap}
+.clip:hover,.clip:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.lane.t2{height:30px}
+.lane.t2 span{flex:var(--w) 1 0;border-radius:5px;background:var(--card);border:1px solid var(--line);font-size:13px;padding:4px 8px;white-space:nowrap;overflow:hidden;color:var(--mute)}
+.wave{height:46px;border-radius:6px;background:var(--card);border:1px solid var(--line);position:relative}
+.wave svg{position:absolute;inset:0;width:100%;height:100%}
+.play{position:absolute;top:58px;bottom:14px;left:62%;width:2px;background:var(--red)}
+.play::before{content:"";position:absolute;top:-8px;left:-7px;border:8px solid transparent;border-top:10px solid var(--red)}
+.soft{background:var(--soft)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.split p{margin-top:14px;color:var(--mute);max-width:44ch}
+.split small{display:block;margin-top:14px;font-size:13px;color:var(--mute)}
+.chart{position:relative;min-height:300px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.chart text{font:13px Inter,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--soft);stroke-width:4px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 24px}
+.head p{color:var(--mute);max-width:44ch}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px;margin-top:48px}
+.card{display:flex;flex-direction:column;gap:10px;text-decoration:none}
+.card em{font-style:normal;font-size:13px;font-weight:600;color:var(--teal)}
+.card h3{font-size:19px}
+.card p{color:var(--mute);font-size:15px}
+.card:hover h3,.card:focus-visible h3{text-decoration:underline;text-underline-offset:3px}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:48px}
+.svc>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:6px}
+.svc .p{font:700 32px/1.1 "Inter Tight",sans-serif;white-space:nowrap}
+.svc .p small{font:500 14px Inter,sans-serif;color:var(--mute);margin-left:6px}
+.svc ul{margin:6px 0 0;padding-left:18px;color:var(--mute);font-size:15px}
+.svc .hi{border:2px solid var(--teal)}
+.svc .hi em{font-style:normal;font-size:13px;font-weight:600;color:var(--teal)}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:72px}
+.steps b{display:block;font:700 15px/1 "Inter Tight",sans-serif;color:var(--red);margin-bottom:8px}
+.steps p{color:var(--mute);font-size:15px;margin-top:4px}
+.cta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 40px}
+.cta p{margin-top:10px;color:var(--mute);max-width:50ch}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
+.btn:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.blank{border:1px dashed var(--mute);border-radius:8px;padding:10px 14px;font-size:15px;color:var(--mute)}
+footer{padding:20px max(5vw,16px) 28px;font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+@media(max-width:900px){.hero,.split{grid-template-columns:minmax(0,1fr)}.svc{grid-template-columns:minmax(0,1fr)}.steps,.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.card.wide{grid-column:auto}.figs{gap:12px}.figs span{font-size:13px}.grid,.steps{grid-template-columns:minmax(0,1fr)}.lane .clip:nth-child(n+4),.lane.t2 span:nth-child(n+4){display:none}}
+.clip{transition:transform .35s,box-shadow .35s,filter .35s}
+.clip.on{transform:translateY(-3px);box-shadow:0 8px 18px -10px rgba(30,40,50,.45);filter:saturate(1.25)}
+.card .tw{transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.card:hover .tw,.card:focus-visible .tw{transform:translateY(-6px);box-shadow:0 16px 30px -18px rgba(60,40,30,.45)}
+.svc>div{transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.svc>div:hover{transform:translateY(-6px)}
+@media(prefers-reduced-motion:no-preference){
+.pre{opacity:0;transform:translateY(28px)}
+[data-r]{transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.pre rect.b{transform:scaleY(0)}
+rect.b{transform-box:fill-box;transform-origin:50% 100%;transition:transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--i)}
+.lane .clip{animation:slide .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--dl)}
+@keyframes slide{from{opacity:0;transform:translateX(-24px)}}
+.hero h1,.hero .lede,.hero .acts{animation:up .9s cubic-bezier(.2,.7,.2,1) both}.hero .lede{animation-delay:.12s}.hero .acts{animation-delay:.24s}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><b>Abhinav</b><div><a href="#results">Results</a><a href="#work">Work</a><a href="#services">Services</a><a href="#contact">Contact</a></div></nav>
+
+<header class="band" style="padding-top:clamp(16px,3vw,40px)">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>I edit adventure, travel and diaspora vlogs</h1>
+        <p class="lede">Story-first editing for YouTube creators: tight pacing, sound design, colour and thumbnails that earn the click. In English and Hindi.</p>
+        <div class="acts"><a class="btn" href="#work">See my work</a><a class="btn alt" href="#contact">Get a free sample edit</a></div>
+            </div>
+      <a class="prev" data-r style="--d:150ms" href="https://youtu.be/VWy4gF-H0S0">
+        <div class="tw"><img src="thumbs/storm.jpg" alt="Thumbnail: The trip turned life-threatening" width="1280" height="720"><span class="pbtn"><span>Watch my showreel</span></span></div>
+      </a>
+    </div>
+
+    <div class="tl" data-r role="img" aria-label="An editing timeline with Habib Hues episodes as clips, a title track and an audio waveform">
+      <div class="tlhead"><span>Sequence: Adventure vlog · <b id="tc" style="font-variant-numeric:tabular-nums;color:var(--ink)">00:00</b></span><span>Premiere Pro · Photoshop</span></div>
+      <div class="ruler" aria-hidden="true"><span>00:00</span><span>04:00</span><span>08:00</span><span>12:00</span><span>16:00</span></div>
+      <div class="track"><i>T1</i><div class="lane t2" id="t2"></div></div>
+      <div class="track"><i>V1</i><div class="lane" id="v1"></div></div>
+      <div class="track"><i>A1</i><div class="wave"><svg id="wave" preserveAspectRatio="none" aria-hidden="true"></svg></div></div>
+      <div class="play" aria-hidden="true"></div>
+    </div>
+  </div>
+</header>
+
+<section class="band soft" id="results">
+  <div class="wrap"><div class="figs" data-r>
+        <div><strong data-n="15.1" data-s="K">15.1K</strong><span>subscribers, grown from zero</span></div>
+        <div><strong data-n="68">68</strong><span>videos edited, every upload</span></div>
+        <div><strong data-n="10" data-s="K">10K</strong><span>views on top recent vlogs</span></div>
+      </div></div>
+  <div class="wrap split">
+    <div>
+      <h2>From about 300 views a video to 4K–10K</h2>
+      <p>Each bar is one upload, oldest on the left.</p>
+      <small>Last 29 of 68 uploads, view counts from YouTube, December 2026.</small>
+    </div>
+    <div class="chart" data-r id="chartbox"><svg id="bars" role="img" aria-label="Bar chart of views per upload rising from a few hundred to 10,000"></svg></div>
+  </div>
+</section>
+
+<section class="band" id="voice">
+  <div class="wrap"><figure class="quote" data-r>
+    <blockquote>“I recommend Abhinav for video editing and content creation roles. He edited my vlogs and helped plan short-form videos, supporting both the creative direction and the storytelling.”</blockquote>
+    <figcaption><b>Habib Ur Rahman</b>, creator of <a href="https://www.youtube.com/@HabibHues">Habib Hues</a></figcaption>
+  </figure></div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="head" data-r><h2>Selected work</h2><p>Edited and thumbnailed by me, in Premiere Pro and Photoshop.</p></div>
+    <div class="grid" id="cards"></div>
+  </div>
+</section>
+
+<section class="band soft" id="services">
+  <div class="wrap">
+    <h2>Services and starting prices</h2>
+    <div class="svc" >
+      <div data-r><h3>One vlog</h3><div class="p">$90–120<small>per video</small></div><ul><li>Up to 17 minutes</li><li>Story, music, sound and colour</li><li>Thumbnail included</li></ul></div>
+      <div class="hi" data-r style="--d:120ms"><em>Best for weekly uploaders</em><h3>Monthly package</h3><div class="p">$450–550<small>per month</small></div><ul><li>4 vlogs, 8 Shorts, 4 thumbnails</li><li>One style across a series</li><li>About a week per vlog</li></ul></div>
+      <div data-r style="--d:240ms"><h3>Shorts</h3><div class="p">$20–30<small>each</small></div><ul><li>Cut from your long vlogs</li><li>Captions and a strong hook</li></ul></div>
+    </div>
+    <p class="note">Prices in USD. Rupee pricing for creators in India.</p>
+    <div class="steps" data-r>
+      <div><b>01</b><h3>Send footage</h3><p>Raw clips on Drive or Dropbox.</p></div>
+      <div><b>02</b><h3>First cut</h3><p>Story, pacing, sound, thumbnail.</p></div>
+      <div><b>03</b><h3>Your notes</h3><p>Two rounds of changes.</p></div>
+      <div><b>04</b><h3>Ready to post</h3><p>Export, thumbnail and Shorts.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contact">
+  <div class="wrap cta" data-r>
+    <div><h2>Have footage waiting to be edited?</h2><p>I'll re-cut 30 seconds of one of your videos for free.</p></div>
+    <div class="row"><a class="btn" href="mailto:abhinavsaini.connect@gmail.com">abhinavsaini.connect@gmail.com</a><a class="btn alt" href="https://www.youtube.com/@HabibHues">Habib Hues on YouTube</a></div>
+  </div>
+</section>
+<footer><div class="wrap">Based in India, editing for creators in Canada, the US and India. Video titles and view counts from youtube.com/@HabibHues.</div></footer>
+
+<script>
+{
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const k=n=>n>=1000?(n/1000).toFixed(1).replace(".0","")+"K":String(n);
+const url=id=>"https://www.youtube.com/watch?v="+id;
+const Wk=[["RTh4LGReXCo","storm","Expedition","Canada Day's worst thunderstorm, by canoe",10000],["CLl95cXBpBs","bihar","Homecoming","From Ottawa to Haldi, Bihar",10000],["MJau5dAVm24","survival","Series recap","Hiking, fishing and bison: the survival recap",7000],["3i9SJ07rs_k","flight","Adventure","Ottawa sky adventure: Carp Airport flight",6600]];
+document.getElementById("cards").innerHTML=Wk.map(([id,img,tag,t,v],n)=>`<a class="card" data-r style="--d:${(n%3)*120}ms" href="${url(id)}"><div class="tw"><img src="thumbs/${img}.jpg" alt="Thumbnail: ${esc(t)}" loading="lazy" width="1280" height="720"><span class="v">${k(v)} views</span></div><em>${esc(tag)}</em><h3>${esc(t)}</h3></a>`).join("")+`<a class="card wide" data-r style="--d:120ms" href="https://www.youtube.com/@HabibHues"><div class="ab"><div class="tw"><img src="thumbs/mountain.jpg" alt="Thumbnail: Hiking to the top of the mountain" loading="lazy" width="1280" height="720"></div><div class="tw"><img src="thumbs/knowledge.jpg" alt="Thumbnail: Real survival knowledge in the wild" loading="lazy" width="1280" height="720"></div></div><em>Thumbnail design</em><h3>Two directions for one survival episode</h3></a>`;
+const clips=[["CLl95cXBpBs","Ottawa to Haldi, Bihar",5,"#f7dccf","#e08a68"],["RTh4LGReXCo","Canada Day storm, by canoe",4,"#d6e6f3","#6f9fcb"],["MJau5dAVm24","Survival recap",4,"#e3dcf2","#9a88c9"],["YgVpFLFc3zU","-24°C survival, ep. 5",3,"#d5ece5","#5fa893"],["wgOrbpspQIE","Ice climbing",3,"#f2e6c8","#c9a24f"]];
+const views={CLl95cXBpBs:10000,RTh4LGReXCo:10000,MJau5dAVm24:7000,YgVpFLFc3zU:2900,wgOrbpspQIE:4300};
+document.getElementById("v1").innerHTML=clips.map(([id,t,w,c,e])=>`<a class="clip" href="${url(id)}" style="--w:${w};--c:${c};--e:${e};--dl:${clips.findIndex(x=>x[0]===id)*110+200}ms" data-id="${id}">${esc(t)}<small>${k(views[id])} views</small></a>`).join("");
+document.getElementById("t2").innerHTML=[["Hook",2],["Title card",3],["Lower third",4],["Captions",5],["End screen",3]].map(([t,w])=>`<span style="--w:${w}">${t}</span>`).join("");
+const wave=document.getElementById("wave");
+const drawWave=()=>{const W=wave.clientWidth||600,H=wave.clientHeight||46;let s=7,d="";const n=Math.max(40,Math.floor(W/4));for(let i=0;i<n;i++){s=s*16807%2147483647;const a=(0.25+0.75*(s/2147483647))*(0.55+0.45*Math.sin(i/7))*H*0.4;const x=(i+.5)*W/n;d+=`M${x.toFixed(1)} ${(H/2-a).toFixed(1)}V${(H/2+a).toFixed(1)}`}wave.setAttribute("viewBox",`0 0 ${W} ${H}`);wave.innerHTML=`<path d="${d}" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" opacity=".8"/>`};
+const V=[["Doha in 3 hours",2400],["Ottawa to Haldi, Bihar",10000],["How we canoed 80 km",3800],["Canada Day thunderstorm by canoe",10000],["70 km canoe backpack",6100],["First time canoeing",4400],["Suhail on lost literary gems",2900],["Gatineau Greenbelt hike",106],["MAC Convention, Toronto",5500],["Carp Airport flight",6600],["Catch, cook and eat",3800],["Survival recap",7000],["Survival ep. 6",3200],["Survival ep. 5, -24°C",2900],["Survival ep. 4",2200],["Survival ep. 3",2800],["Survival ep. 2, ice fishing",5600],["Survival ep. 1",4600],["Ice climbing, Mont-Tremblant",4300],["Lake Mercier hike",4000],["Pink Lake",492],["9 Canada money hacks",246],["Before the Coffee Gets Cold",496],["Remic Rapids Park",4100],["Why I chose Canada #3",273],["Why I chose Canada #2",259],["Honey tasting",299],["Why I chose Canada #1",283],["Tank Museum",427]];
+const bars=document.getElementById("bars"),data=V.slice().reverse();
+const drawBars=()=>{const W=bars.clientWidth,H=bars.clientHeight;if(!W)return;const L=W<520?30:40,R=6,T=20,B=28,max=10000,cw=(W-L-R)/data.length,bw=Math.max(3,cw*.62),y=v=>T+(H-T-B)*(1-v/max);let s="";for(const t of [0,5000,10000])s+=`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end">${k(t)}</text>`;
+s+=data.map((v,i)=>{const x=L+i*cw+(cw-bw)/2,top=y(v[1]),hi=v[1]>=10000;return `<rect class="b" style="--i:${i*28}ms" x="${x.toFixed(1)}" y="${top.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1,H-B-top).toFixed(1)}" rx="1.5" fill="${hi?"var(--red)":"var(--teal)"}" opacity="${hi?1:.55}"><title>${esc(v[0])}: ${k(v[1])} views</title></rect>`}).join("");
+s+=`<text x="${L}" y="${H-6}">Late 2025</text><text x="${W-R}" y="${H-6}" text-anchor="end">Dec 2026</text>`;if(W>=520)s+=`<text x="${L+cw}" y="${y(8800)}">Bihar homecoming and canoe storm: 10K each</text>`;bars.innerHTML=s};
+const ro=new ResizeObserver(()=>{drawWave();drawBars()});ro.observe(wave);ro.observe(bars);drawWave();drawBars();
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const countUp=el=>{const n=parseFloat(el.dataset.n),suf=el.dataset.s||"",dec=String(el.dataset.n).includes(".")?1:0,t0=performance.now(),D=1400;const f=t=>{const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);el.textContent=(n*e).toFixed(dec)+suf;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const items=[...document.querySelectorAll("[data-r]")];
+if(!still&&"IntersectionObserver" in window){
+  items.forEach(el=>{if(el.getBoundingClientRect().top>innerHeight*.92)el.classList.add("pre")});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.remove("pre");el.querySelectorAll("[data-n]").forEach(countUp);io.unobserve(el)}),{threshold:.18});
+  items.forEach(el=>{if(el.classList.contains("pre"))io.observe(el)});
+  const tl=document.querySelector(".tl"),play=document.querySelector(".play"),tc=document.getElementById("tc"),v1=document.getElementById("v1"),cl=[...v1.querySelectorAll(".clip")];
+  const T=14000,TOT=16*60+40;let t0=performance.now();
+  const tick=t=>{const p=((t-t0)%T)/T,q=p<.5?p*2:2-p*2;const a=v1.getBoundingClientRect(),b=tl.getBoundingClientRect();const x=a.left-b.left+q*a.width;play.style.left=x+"px";const s=Math.round(q*TOT);tc.textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");const ax=a.left+q*a.width;cl.forEach(c=>{const r=c.getBoundingClientRect();c.classList.toggle("on",ax>=r.left&&ax<=r.right&&r.width>0)});requestAnimationFrame(tick)};
+  requestAnimationFrame(tick);
+}
+}
+</script>
+</body>
+</html>
