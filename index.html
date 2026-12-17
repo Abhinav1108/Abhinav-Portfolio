@@ -4,7 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Abhinav, vlog editor</title>
-<meta name="claude:search" content="A dark, editorial one-page portfolio for a freelance video editor of adventure, travel and diaspora vlogs. A large serif headline sits above a glowing brief box for starting a project by email or Instagram, followed by a scrolling strip of edited video titles, a showreel frame, channel growth figures with a views-per-upload chart, selected videos, services with prices and contact links. Also known as an editor portfolio, showreel site or freelancer landing page.">
+<meta name="description" content="Abhinav is a freelance video editor for adventure, travel and diaspora YouTube vlogs: story-first edits, sound design, colour and thumbnails, in English and Hindi.">
+<link rel="canonical" href="https://abhinav1108.github.io/Abhinav-Portfolio/">
+<meta name="theme-color" content="#242326">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://abhinav1108.github.io/Abhinav-Portfolio/">
+<meta property="og:title" content="Abhinav, vlog editor">
+<meta property="og:description" content="Story-first vlog editing for YouTube creators. Grew Habib Hues from about 300 views a video to 4K–10K.">
+<meta property="og:image" content="https://abhinav1108.github.io/Abhinav-Portfolio/thumbs/storm.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect x='1' y='5' width='16' height='16' rx='4' fill='%23ff5a4e'/%3E%3Crect x='9' y='1' width='16' height='16' rx='4' fill='%238b6cff'/%3E%3Cpath d='M15 6.5l5 2.5-5 2.5z' fill='white'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Mulish:wght@400;600;700&display=swap">
 <style>
@@ -135,6 +144,7 @@ header{background:radial-gradient(1200px 520px at 50% -10%,#35333a,transparent 7
 .cta .brow{justify-content:center;margin-top:32px;gap:12px}
 .cta .mail{margin-top:18px;font-size:15px;color:var(--mute)}
 .cta .mail b{color:var(--ink);font-weight:600;user-select:all}
+.phead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 24px}.cur{display:inline-flex;padding:4px;border-radius:999px;background:var(--card);border:1px solid var(--line)}.cur button{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--mute);font:700 14px Mulish,sans-serif;cursor:pointer}.cur button[aria-pressed=true]{background:var(--ink);color:#18171a}
 footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);background:var(--bg2);font-size:14px;color:var(--mute)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:center}
 footer nav{all:unset;display:flex;gap:6px 20px;flex-wrap:wrap}
@@ -237,13 +247,13 @@ footer a:hover{text-decoration:underline}
 <section class="band" id="services">
   <div class="wrap">
     <span class="eye">Services and starting prices</span>
-    <h2>Pick one vlog or a whole month</h2>
+    <div class="phead"><h2>Pick one vlog or a whole month</h2><div class="cur" role="group" aria-label="Currency"><button type="button" id="c-usd" aria-pressed="true">USD $</button><button type="button" id="c-inr" aria-pressed="false">INR ₹</button></div></div>
     <div class="svc">
-      <div><h3>One vlog</h3><div class="p">$90–120<small>per video</small></div><ul><li>Up to 17 minutes</li><li>Story, music, sound and colour</li><li>Thumbnail included</li></ul></div>
-      <div class="hi"><em>Best for weekly uploaders</em><h3>Monthly package</h3><div class="p">$450–550<small>per month</small></div><ul><li>4 vlogs, 8 Shorts, 4 thumbnails</li><li>One style across a series</li><li>About a week per vlog</li></ul></div>
-      <div><h3>Shorts</h3><div class="p">$20–30<small>each</small></div><ul><li>Cut from your long vlogs</li><li>Captions and a strong hook</li></ul></div>
+      <div><h3>One vlog</h3><div class="p" data-usd="$90–120" data-inr="₹6,000–10,000">$90–120<small>per video</small></div><ul><li>Up to 17 minutes</li><li>Story, music, sound and colour</li><li>Thumbnail included</li></ul></div>
+      <div class="hi"><em>Best for weekly uploaders</em><h3>Monthly package</h3><div class="p" data-usd="$450–550" data-inr="₹28,000–40,000">$450–550<small>per month</small></div><ul><li>4 vlogs, 8 Shorts, 4 thumbnails</li><li>One style across a series</li><li>About a week per vlog</li></ul></div>
+      <div><h3>Shorts</h3><div class="p" data-usd="$20–30" data-inr="₹1,000–1,500">$20–30<small>each</small></div><ul><li>Cut from your long vlogs</li><li>Captions and a strong hook</li></ul></div>
     </div>
-    <p class="note">Prices in USD. Rupee pricing for creators in India.</p>
+    <p class="note" id="pnote">Prices in USD. Creators in India can switch to rupees.</p>
     <div class="steps">
       <div><h3>Send footage</h3><p>Raw clips on Drive or Dropbox.</p></div>
       <div><h3>First cut</h3><p>Story, pacing, sound, thumbnail.</p></div>
@@ -313,6 +323,12 @@ const ro=new ResizeObserver(draw);ro.observe(bars);draw();
 const btn=document.getElementById("copy");
 btn.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(MAIL);btn.textContent="Copied"}catch(e){btn.textContent="Select the address to copy"}setTimeout(()=>btn.textContent="Copy address",2200)});
 
+const pn=document.getElementById("pnote"),pb={usd:document.getElementById("c-usd"),inr:document.getElementById("c-inr")};
+const setCur=c=>{document.querySelectorAll(".svc .p").forEach(el=>{el.firstChild.textContent=el.dataset[c]});pb.usd.setAttribute("aria-pressed",c==="usd");pb.inr.setAttribute("aria-pressed",c==="inr");pn.textContent=c==="inr"?"Prices in rupees for creators in India. A thumbnail on its own is ₹1,000–2,000.":"Prices in USD. Creators in India can switch to rupees.";try{localStorage.setItem("cur",c)}catch(e){}};
+pb.usd.addEventListener("click",()=>setCur("usd"));pb.inr.addEventListener("click",()=>setCur("inr"));
+let c0=null;try{c0=localStorage.getItem("cur")}catch(e){}
+if(!c0&&/Asia\/(Kolkata|Calcutta)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||""))c0="inr";
+if(c0==="inr")setCur("inr");
 const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const typed=document.getElementById("typed");
 const P=["Cut 3 hours of canoe footage into a 15-minute vlog…","Edit my weekly travel vlog with music, colour and a thumbnail…","Turn my long vlog into 3 Shorts with captions…","Make my homecoming trip feel like a story, not a slideshow…"];
